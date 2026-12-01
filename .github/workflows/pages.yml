@@ -16,10 +16,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Preparar site
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+      - name: Instalar dependências do editor
+        run: npm install --no-audit --no-fund
+      - name: Compilar módulos e copiar fontes KaTeX
+        run: |
+          npm run build
+          cp node_modules/katex/dist/katex.min.css _site/
+          cp -r node_modules/katex/dist/fonts _site/fonts
+          test -s _site/enhancements.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
