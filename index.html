@@ -81,7 +81,7 @@ function engine(){
   if(types.has(v)){
     if(v==="void"&&n===")")continue;
     if(ids.has(n)&&n2==="("){out.push("function");declaration=false;continue;}
-    if((t[i-1]==="("||t[i-1]===",")&&ids.has(n)&&!declaration){continue;}
+    if((t[i-1]==="("||t[i-1]===",")&&t[i-2]!=="for"&&ids.has(n)&&!declaration){continue;}
     out.push("let");declaration=true;continue;
   }
   if(v==="const")continue;
