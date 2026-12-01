@@ -8,7 +8,7 @@ Bancada de estudo de equações não lineares em C, com simulação local e visu
 
 1. Selecione MMI (bissecção), MAS (ponto fixo), MS (secantes) ou MNR (Newton-Raphson).
 2. Escolha um exemplo ou informe f(x), φ(x), f′(x), limites, chute inicial, tolerância e expressão iterativa. Use sintaxe C: `pow(x,3)`, `exp(x)`, `cos(x)`, ponto decimal e radianos.
-3. Gere o código e execute. Para alterar o algoritmo, edite o C diretamente e use **Executar código editado**.
+3. Gere o código e execute. Na aba Código C, use **Modo Estudo** para leitura colorida e consulta por toque aos termos do glossário. Para alterar o algoritmo, selecione **Modo Edição**, edite o C e use **Executar código editado**.
 4. Inspecione a tabela, selecione uma linha ou anime a geometria. Exporte CSV ou C.
 5. Consulte o glossário; os termos detectados lexicalmente no editor são destacados.
 6. Compare os quatro modelos padrão com os mesmos parâmetros; confira se φ e f′ correspondem à função escolhida.
@@ -23,7 +23,7 @@ Bancada de estudo de equações não lineares em C, com simulação local e visu
 
 ## Execução e limites
 
-O HTML é autocontido e não usa bibliotecas de terceiros. O editor executa um **subconjunto didático de C** traduzido e isolado em Web Worker com prazo de execução. Não é um compilador ISO C completo. Tipos numéricos são aproximados por Number (precisão dupla), sem semântica inteira integral, ponteiros, arrays, scanf, bibliotecas arbitrárias ou pré-processamento geral. PI, M_PI e E têm valores fixos no motor. O modelo gerado pode ser exportado para compilação nativa, por exemplo:
+O HTML mantém um motor numérico e gráficos Canvas locais. A interface v1.2 carrega opcionalmente Apache ECharts 6.1.0 e PrismJS 1.30.0 via jsDelivr (versões fixadas); se a rede falhar, continuam disponíveis os gráficos locais e o destaque léxico local. O editor executa um **subconjunto didático de C** traduzido e isolado em Web Worker com prazo de execução. Não é um compilador ISO C completo. Tipos numéricos são aproximados por Number (precisão dupla), sem semântica inteira integral, ponteiros, arrays, scanf, bibliotecas arbitrárias ou pré-processamento geral. PI, M_PI e E têm valores fixos no motor. O modelo gerado pode ser exportado para compilação nativa, por exemplo:
 
 ```sh
 gcc -std=c99 mnr.c -lm -o mnr
@@ -49,3 +49,10 @@ O workflow `.github/workflows/pages.yml` publica index.html no GitHub Pages por 
 - Revisão para a prática, exercícios 3 e 4.
 
 Implementação e textos originais; não inclui arquivos didáticos protegidos. Licença MIT do repositório.
+
+## Versão 1.2 — visualização e estudo
+
+- ECharts 6.1.0: zoom horizontal, inspeção, exportação PNG, geometria dos métodos, escala linear/logarítmica, seleção de iteração e comparação de resíduos. Valores inferiores a 10⁻¹⁶ são exibidos nesse piso na escala logarítmica.
+- PrismJS 1.30.0: sintaxe C colorida no Modo Estudo, com glossário clicável; o código original permanece no editor. O destaque local preserva a leitura quando a CDN falha.
+- A identidade visual segue PMDS v1.0.0. As bibliotecas são carregadas somente no navegador, sem envio de código ou parâmetros ao servidor de cálculo.
+- Testes desta versão: sintaxe JS, referências HTML, opções dos gráficos para os quatro métodos, execução numérica dos quatro modelos e preservação textual do código pelo destaque local. Não foi realizada auditoria visual em navegador real.
