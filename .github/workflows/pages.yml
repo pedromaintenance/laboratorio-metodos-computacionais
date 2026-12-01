@@ -23,6 +23,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+      - name: Validar regressões do laboratório
+        run: node tests/smoke.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
       - name: Compilar módulos e copiar fontes KaTeX
