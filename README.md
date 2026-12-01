@@ -56,3 +56,23 @@ Implementação e textos originais; não inclui arquivos didáticos protegidos. 
 - PrismJS 1.30.0: sintaxe C colorida no Modo Estudo, com glossário clicável; o código original permanece no editor. O destaque local preserva a leitura quando a CDN falha.
 - A identidade visual segue PMDS v1.0.0. As bibliotecas são carregadas somente no navegador, sem envio de código ou parâmetros ao servidor de cálculo.
 - Testes desta versão: sintaxe JS, referências HTML, opções dos gráficos para os quatro métodos, execução numérica dos quatro modelos e preservação textual do código pelo destaque local. Não foi realizada auditoria visual em navegador real.
+
+
+## Versão 1.3 — ambiente de programação
+
+- CodeMirror 6 (gramática C/C++): edição com sintaxe colorida, números de linha, busca, histórico de edição, fechamento de pares e sugestões de comandos do glossário. O editor simples é mantido como fallback.
+- KaTeX: fórmulas padrão dos quatro métodos, com notação matemática acessível. As expressões experimentais continuam em sintaxe C.
+- Resultados → Variáveis: valores registrados em ROW por iteração, mudanças destacadas, substituição numérica na fórmula padrão, comparação com a aproximação registrada e trecho do primeiro marcador ROW. Valores auxiliares são reavaliados após a execução. Não é um depurador instrução por instrução.
+- Geometria: trajetória dos valores anteriores ao longo do eixo x, quando ECharts está disponível.
+- Experimento → Salvar ou recuperar: armazenamento local de uma sessão, exportação e importação JSON (inclui código e parâmetros; não executa automaticamente na recuperação).
+- Build: `npm install`, `npm run build` (gera o módulo em _site), copia CSS/fontes KaTeX no workflow Pages. Dependências diretas fixadas; dependências transitivas ainda sem lockfile versionado.
+- Teste: `node tests/smoke.mjs` verifica sintaxe, referências de IDs, doze combinações de equações/métodos, dois casos de falha, dados de iteração e opções dos gráficos. O workflow executa o teste antes do build. Ainda não foi feita auditoria visual real, teste da integração CodeMirror/KaTeX em navegador ou confirmação do deploy.
+
+## Roadmap
+
+- v1.4: depuração real por instrução (instrumentação e limites do interpretador).
+- v1.5: derivação automática, mapas de convergência e benchmarks com contagens comparáveis.
+- v1.6: glossário com exemplos executáveis.
+- v1.7: exercícios, desafios, simulados e relatórios.
+- v1.8: PWA offline e histórico de sessões.
+- v2.0: investigar compilação C via WebAssembly e modularizar o restante.
