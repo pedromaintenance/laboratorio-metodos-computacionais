@@ -70,9 +70,23 @@ Implementação e textos originais; não inclui arquivos didáticos protegidos. 
 
 ## Roadmap
 
-- v1.4: depuração real por instrução (instrumentação e limites do interpretador).
+- v1.4: bancada de sistemas lineares (Gauss, LU, Jacobi, Seidel), antecipada por solicitação. Depuração real por instrução permanece no roadmap.
 - v1.5: derivação automática, mapas de convergência e benchmarks com contagens comparáveis.
 - v1.6: glossário com exemplos executáveis.
 - v1.7: exercícios, desafios, simulados e relatórios.
 - v1.8: PWA offline e histórico de sessões.
 - v2.0: investigar compilação C via WebAssembly e modularizar o restante.
+
+
+## Versão 1.4 — matrizes e sistemas lineares
+
+- Acesse [a bancada matricial](https://pedromaintenance.github.io/laboratorio-metodos-computacionais/matrizes.html) ou selecione Sistemas lineares na página inicial.
+- Sistemas quadrados 2×2 a 8×8; edição de A, b e chute inicial. Exemplos próprios para SPD, SPI, SI, pivotamento, dominância diagonal e divergência.
+- Métodos diretos: eliminação gaussiana com pivotamento parcial e fatoração PA=LU, com registro de trocas, pivôs, multiplicadores e substituições.
+- Métodos iterativos: Gauss-Jacobi (vetor anterior) e Gauss-Seidel (componentes recém-atualizadas), com parada por norma infinito da diferença, por diferença e resíduo, ou por quantidade fixa de iterações.
+- Classificação numérica por postos, determinante aproximado, resíduo infinito e verificação de dominância diagonal. Sistemas mal condicionados podem exigir outras tolerâncias ou algoritmos.
+- Visualização: matriz aumentada por operação, L/P/U, tabela de iterações, substituição das componentes, mapa de coeficientes, retas em 2D para sistemas 2×2, curvas de convergência e comparação. ECharts com SVG local de contingência.
+- Código C99 gerado e editável, com arrays reais, exportação e glossário clicável em modo Estudo. O motor matricial é JavaScript; editar C não altera o cálculo visual. Compile externamente com GCC. Os modelos C focam sistemas com solução única.
+- Referência: Unidade 3 do eBook Métodos Computacionais, páginas 120–143. O texto chama o caso sem solução de “sistema indeterminado”; a interface adota a nomenclatura habitual “sistema impossível” (SI), explicitando a diferença.
+- Testes executados no motor: 12 combinações método/sistema, verificação PA=LU, quatro casos de classificação, divergência, diagonal nula e reutilização de componentes em Seidel. O arquivo tests/matrices.mjs acrescenta compilação e execução dos 12 programas C via GCC no CI; execução desse CI ainda não confirmada.
+- Limites: não há compilador C no navegador para este módulo, depuração por instrução nem geometria de hiperplanos em 3D. Para n>2, mostramos componentes do vetor. Auditoria visual em navegador real pendente.
