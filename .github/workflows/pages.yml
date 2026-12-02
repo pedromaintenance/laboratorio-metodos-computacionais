@@ -26,7 +26,9 @@ jobs:
           mkdir -p _site/src
           cp src/matrix-engine.js _site/src/
       - name: Validar regressões do laboratório
-        run: node tests/smoke.mjs
+        run: |
+          node tests/smoke.mjs
+          node tests/matrices.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
       - name: Compilar módulos e copiar fontes KaTeX
