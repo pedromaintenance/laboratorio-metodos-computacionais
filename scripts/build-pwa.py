@@ -30,7 +30,17 @@ if not re.fullmatch(r"[A-Za-z0-9-]+",rev):
     raise ValueError("Invalid build revision")
 worker=site/"sw.js"
 worker.write_text(worker.read_text().replace("__PM_BUILD_ID__",rev),encoding="utf-8")
-assets=sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file() and p.name not in ("sw.js","precache.json") and "compiler" not in p.relative_to(site).parts)
+version=json.loads(Path("package.json").read_text())["version"]
+pages=["index.html","matrizes.html","unidade4.html","fundamentos.html","estudos.html"]
+for name in pages:
+    path=site/name
+    html=path.read_text(encoding="utf-8")
+    html,count=re.subn(r"LAB / [0-9]+(?:\.[0-9]+)+", "LAB / "+version, html, count=1)
+    assert count==1, name+" missing version label"
+    html=html.replace("</head>",f'<meta name="pm-release" content="{rev}"></head>',1)
+    path.write_text(html,encoding="utf-8")
+(site/"release.json").write_text(json.dumps({"version":version,"commit":rev,"pages":pages}),encoding="utf-8")
+assets=sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file() and p.name not in ("sw.js","precache.json","release.json") and "compiler" not in p.relative_to(site).parts)
 required={"index.html","matrizes.html","estudos.html","unidade4.html","fundamentos.html","src/foundations.js","src/unit4.js","src/c-runtime.js","src/c-runtime-worker.js","enhancements.js","katex.min.css","manifest.webmanifest","src/academy.js","src/pwa.js","src/vault.js","icons/icon-192.png","icons/icon-512.png"}
 assert required.issubset(assets), required-set(assets)
 assert any(p.startswith("fonts/") for p in assets)
