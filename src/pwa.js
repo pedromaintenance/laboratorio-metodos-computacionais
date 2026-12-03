@@ -4,7 +4,7 @@
 const mk=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e;};
 let prompt=null,registration=null,refreshing=false;
 const panel=mk("details");panel.className="pm-tools pm-pwa";
-const summary=mk("summary","Aplicativo e acesso offline");const status=mk("p");status.setAttribute("role","status");const help=mk("p","O núcleo local inclui as quatro bancadas, algoritmos, gráficos alternativos, glossário, questões e editor empacotado. Bibliotecas externas de geometria 3D, Excel e matemática simbólica podem exigir internet. O compilador C real é grande e não integra o cache obrigatório.");
+const summary=mk("summary","Aplicativo e acesso offline");const status=mk("p");status.setAttribute("role","status");const help=mk("p","O núcleo local inclui as cinco áreas, algoritmos, gráficos alternativos, glossário, questões e editor empacotado. Bibliotecas externas de geometria 3D, Excel e matemática simbólica podem exigir internet. O compilador C real é grande e não integra o cache obrigatório.");
 const actions=mk("div");actions.className="actions";const install=mk("button","Instalar aplicativo"),update=mk("button","Aplicar atualização"),check=mk("button","Verificar cache");install.type=update.type=check.type="button";install.hidden=update.hidden=true;actions.append(install,update,check);panel.append(summary,status,help,actions);document.querySelector("header")?.after(panel);
 const prefix="pm-computational-lab-";
 async function inspect(){const connection=navigator.onLine?"Conectado":"Sem conexão";if(!("serviceWorker" in navigator)||!window.isSecureContext){status.textContent=connection+" · instalação offline indisponível neste contexto.";return;}
