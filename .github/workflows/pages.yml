@@ -22,14 +22,15 @@ jobs:
       - name: Preparar site
         run: |
           mkdir -p _site
-          cp index.html matrizes.html _site/
+          cp index.html matrizes.html estudos.html _site/
           mkdir -p _site/src
-          cp src/matrix-engine.js src/studio.js src/studio.css src/study.js _site/src/
+          cp src/matrix-engine.js src/studio.js src/studio.css src/study.js src/academy.js _site/src/
       - name: Validar regressões do laboratório
         run: |
           node tests/smoke.mjs
           node tests/matrices.mjs
           node tests/study.mjs
+          node tests/academy.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
       - name: Validar conversão e ferramentas Studio
