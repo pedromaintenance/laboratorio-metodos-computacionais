@@ -60,5 +60,21 @@ function cCode(m,p){const L=literal,arr=a=>"{"+a.map(L).join(", ")+"}",head="#in
  else{body="    // Dividir o intervalo em n partes iguais; h pode ser negativo.\n    double a="+L(p.a)+", b="+L(p.b)+", sum=0;\n    int n="+p.n+"; double h=(b-a)/n;\n    // Pesos dos nos: extremos recebem 1; internos dependem da regra.\n    for(int i=0;i<=n;i++){\n        double x=a+i*h, v=f(x,0);\n        if(!isfinite(v)) return 1;\n        int w=(i==0||i==n)?1:"+ (m==="trap"?"2":m==="s13"?"(i%2?4:2)":"(i%3?3:2)")+";\n        sum+=w*v;\n        printf(\"i=%d x=%.12g f=%.12g peso=%d\\n\",i,x,v,w);\n    }\n    // Multiplicar a soma ponderada pelo fator da quadratura.\n    printf(\"Integral=%.12g\\n\",sum*("+ (m==="trap"?"h/2":m==="s13"?"h/3":"3*h/8")+"));\n";}}
  return "/* PM LAB - "+methods.find(r=>r[0]===m)[1]+"\\n * Unidade 4. Modelo C99 para os dados configurados.\\n */\n".replaceAll("\\n","\n")+head+decl+"int main(void){\n"+body+"    return 0;\n}\n";
 }
-root.PMUnit4={methods,expr,solve,cCode};
+
+/* Expand interpolation bases into monomial coefficients (ascending powers).
+   This is didactic; evaluation still uses the original interpolation formula. */
+function interpolationDetails(m,p){
+ if(!["ng","lag"].includes(m))return null;
+ const d=p.points,n=d.length;if(n<2||n>20)throw Error("Número de nós inválido.");
+ const X=d.map(r=>r[0]),Y=d.map(r=>r[1]),coef=Array(n).fill(0),steps=[];
+ if(new Set(X).size!==n)throw Error("Nós repetidos.");
+ const mul=(a,root)=>{const b=Array(a.length+1).fill(0);for(let i=0;i<a.length;i++){b[i]-=root*a[i];b[i+1]+=a[i];}return b;};
+ const add=(a,scale)=>{const term=a.map(v=>check(v*scale));term.forEach((v,i)=>coef[i]=check(coef[i]+v));return term;};
+ if(m==="lag"){for(let i=0;i<n;i++){let base=[1],den=1;for(let j=0;j<n;j++)if(i!==j){base=mul(base,X[j]);den*=X[i]-X[j];}const scale=Y[i]/den;steps.push({label:"Termo "+i+" de Lagrange",factor:scale,coefficients:add(base,scale)});}}
+ else{const h=X[1]-X[0];if(X.some((x,i)=>Math.abs(x-(X[0]+i*h))>1e-9*Math.abs(h)))throw Error("Passo não uniforme.");let delta=Y.slice(),base=[1],den=1;for(let i=0;i<n;i++){const scale=delta[0]/den;steps.push({label:"Termo progressivo de ordem "+i,factor:scale,coefficients:add(base,scale)});if(i<n-1){base=mul(base,X[i]);den*=h*(i+1);delta=delta.slice(1).map((v,j)=>v-delta[j]);}}}
+ const evaluate=x=>coef.reduceRight((a,c)=>a*x+c,0);
+ return {coefficients:coef,steps,maxNodeError:Math.max(...d.map(([x,y])=>Math.abs(evaluate(x)-y))),targetValue:evaluate(p.target)};
+}
+
+root.PMUnit4={methods,expr,solve,cCode,interpolationDetails};
 })(globalThis);
