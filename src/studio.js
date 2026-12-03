@@ -10,7 +10,7 @@ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function toC(node,depth=0){
  if(depth>45)throw Error("Expressão muito profunda.");
  const rec=n=>toC(n,depth+1);
- if(node.isConstantNode&&typeof node.value==="number"&&Number.isFinite(node.value))return String(node.value);
+ if(node.isConstantNode&&typeof node.value==="number"&&Number.isFinite(node.value)){const t=String(node.value);return /[.eE]/.test(t)?t:t+".0";}
  if(node.isSymbolNode){const symbols={x:"x",pi:"PI",PI:"PI",M_PI:"M_PI",e:"E",E:"E"};if(own(symbols,node.name))return symbols[node.name];throw Error("Símbolo não suportado: "+node.name);}
  if(node.isParenthesisNode)return "("+rec(node.content)+")";
  if(node.isOperatorNode){const a=node.args.map(rec);if(node.op==="^"&&a.length===2)return "pow("+a.join(", ")+")";if(["+","-","*","/"].includes(node.op)){if(a.length===1&&["+","-"].includes(node.op))return "("+node.op+a[0]+")";if(a.length===2)return "("+a.join(" "+node.op+" ")+")";}throw Error("Operador não suportado: "+node.op);}
@@ -18,7 +18,7 @@ function toC(node,depth=0){
  throw Error("Somente expressões escalares em x são aceitas; sem atribuições, índices ou comandos.");
 }
 function normalize(s){return String(s).trim().replace(/\b(?:M_PI|PI)\b/g,"pi").replace(/\bE\b/g,"e").replace(/\bfabs\b/g,"abs").replace(/\bln\b/g,"log");}
-function parsed(math,s){s=normalize(s);if(!s||s.length>500||/[;={}\[\]"']/.test(s))throw Error("Informe uma expressão escalar de até 500 caracteres, sem atribuições.");const node=math.parse(s);toC(node);return node;}
+function parsed(math,s){s=normalize(s);if(!s||s.length>500||/[;={}\[\]"']/.test(s))throw Error("Informe uma expressão escalar de até 500 caracteres, sem atribuições.");let node=math.parse(s);toC(node);node=node.transform(n=>n.isFunctionNode&&n.fn?.name==="pow"?new math.OperatorNode("^","pow",n.args):n);toC(node);return node;}
 function evaluateNode(n,x){if(n.isConstantNode)return n.value;if(n.isSymbolNode)return n.name==="x"?x:/^(e|E)$/.test(n.name)?Math.E:Math.PI;if(n.isParenthesisNode)return evaluateNode(n.content,x);const a=n.args.map(v=>evaluateNode(v,x));if(n.isOperatorNode){switch(n.op){case "^":return Math.pow(...a);case "+":return a.length===1?a[0]:a[0]+a[1];case "-":return a.length===1?-a[0]:a[0]-a[1];case "*":return a[0]*a[1];case "/":return a[0]/a[1];}}const name=fnMap[n.fn.name][0];return Math[name==="fabs"?"abs":name==="log"?"log":name](...a);}
 function safeValue(n,x){try{const v=evaluateNode(n,x);return Number.isFinite(v)?v:NaN;}catch{return NaN;}}
 function derivative(math,node){try{const d=math.derivative(node,"x");toC(d);return d;}catch(e){throw Error("Derivada não disponível para esta expressão: "+e.message);}}
@@ -38,5 +38,26 @@ async function geometry(host,math,node,{lo,hi,points,onChange}){style(CDN+"jsxgr
  return ()=>items.map((v,i)=>({id:points[i].id,x:v.X()}));
 }
 async function plot3d(host,A,b,x){if(A.length!==3||A.some(r=>r.length!==3))throw Error("A visualização 3D exige um sistema 3×3.");if(!root.Plotly)await load(CDN+"plotly.js-dist-min@3.0.1/plotly.min.js");if(!root.Plotly)throw Error("Plotly não carregou.");const extent=Math.max(3,...(x||[]).map(Math.abs),...A.map((r,i)=>Math.abs(b[i])/(Math.max(...r.map(Math.abs))||1)))*1.4;if(!Number.isFinite(extent))throw Error("Escala numérica muito grande.");const data=planeData(A,b,extent);if(x&&x.every(Number.isFinite))data.push({type:"scatter3d",mode:"markers",name:"Solução única",x:[x[0]],y:[x[1]],z:[x[2]],marker:{size:6,color:"#F5F3EE",line:{color:"#D4AF37",width:2}}});const axis=t=>({title:t,range:[-extent,extent],gridcolor:"#303A46",backgroundcolor:"#151B23",color:"#AAB4C0"});await root.Plotly.react(host,data,{paper_bgcolor:"#0B0F14",plot_bgcolor:"#0B0F14",font:{color:"#F5F3EE",size:11},margin:{l:0,r:0,t:8,b:8},legend:{orientation:"h"},scene:{xaxis:axis("x₁"),yaxis:axis("x₂"),zaxis:axis("x₃"),aspectmode:"cube"}},{responsive:true,displaylogo:false});}
-root.PMStudio={load,style,mathLib,toC,parsed,derivative,safeValue,parseMatrix,planeData,decorate,mathField,geometry,plot3d};
+
+function initPolish(){
+ const hints={studioKeyboard:"Teclado visual de frações, expoentes e raízes.",studioDerivative:"Deriva f(x) do formulário; não altera automaticamente o código.",studioGeoOpen:"Explorar pontos iniciais sem modificar o resultado anterior.",studio3dOpen:"Carregar visualização espacial por demanda.",studioCheck:"Conferir a solução por uma biblioteca matemática independente.",studioImport:"Importar a matriz aumentada, incluindo a coluna b."};
+ for(const [id,text] of Object.entries(hints)){const b=document.getElementById(id);if(b)b.title=text;}
+ const wa=CDN+"@awesome.me/webawesome@3.14.0/dist-cdn/";
+ import(wa+"components/tooltip/tooltip.js").then(()=>{if(!customElements.get("wa-tooltip"))return;for(const [id,text] of Object.entries(hints)){const b=document.getElementById(id);if(!b)continue;const tip=document.createElement("wa-tooltip");tip.setAttribute("for",id);tip.textContent=text;document.body.append(tip);b.removeAttribute("title");}}).catch(()=>{});
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ let motion=null;document.addEventListener("click",e=>{const b=e.target.closest?.("button[data-go],button[data-page],button[data-sub],button[data-result]");if(!b)return;const target=b.dataset.go||b.dataset.page||b.dataset.sub||b.dataset.result;const node=document.getElementById(target)||document.querySelector('[data-subview="'+target+'"],[data-result-view="'+target+'"]');if(!node||!node.getClientRects().length)return;if(motion)motion.animate(node,{opacity:[.72,1],y:[4,0]},{duration:.18});else import(CDN+"motion@12.23.24/+esm").then(m=>{motion=m;}).catch(()=>{});});
+ }
+}
+function contextualGlossary(selector,lookup,openFull){
+ let floating=null,pop=null,clean=null,reference=null;
+ function close(restore=false){if(clean)clean();clean=null;if(pop)pop.remove();pop=null;if(reference){reference.setAttribute("aria-expanded","false");if(restore&&reference.isConnected)reference.focus();}reference=null;}
+ function preload(){if(!floating)import(CDN+"@floating-ui/dom@1.8.0/+esm").then(m=>floating=m).catch(()=>{});}
+ document.addEventListener("pointerover",e=>{if(e.target.closest?.(selector))preload();});
+ document.addEventListener("focusin",e=>{if(e.target.closest?.(selector))preload();});
+ document.addEventListener("click",e=>{const term=e.target.closest?.(selector);if(!term||!floating||matchMedia("(max-width:800px)").matches)return;const g=lookup(term.textContent);if(!g)return;e.preventDefault();e.stopImmediatePropagation();close();reference=term;term.setAttribute("aria-expanded","true");pop=document.createElement("div");pop.className="pm-pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Definição de "+g.name);const h=document.createElement("h3");h.textContent=g.name;const p=document.createElement("p");p.textContent=g.description;const btn=document.createElement("button");btn.textContent="Abrir glossário completo";btn.onclick=()=>{close();openFull(g.name);};const dismiss=document.createElement("button");dismiss.textContent="Fechar";dismiss.onclick=()=>close(true);pop.append(h,p,btn,dismiss);document.body.append(pop);const current=pop,ref=term;const update=()=>floating.computePosition(ref,current,{strategy:"fixed",placement:"bottom-start",middleware:[floating.offset(8),floating.flip(),floating.shift({padding:10})]}).then(({x,y})=>{if(current===pop)Object.assign(current.style,{left:x+"px",top:y+"px"});});clean=floating.autoUpdate(ref,current,update);dismiss.focus();},true);
+ document.addEventListener("click",e=>{if(pop&&!pop.contains(e.target)&&!reference?.contains(e.target))close();});
+ document.addEventListener("keydown",e=>{if(pop&&e.key==="Escape"){e.preventDefault();close(true);}});
+}
+
+root.PMStudio={load,style,mathLib,toC,parsed,derivative,safeValue,parseMatrix,planeData,decorate,mathField,geometry,plot3d,initPolish,contextualGlossary};
 })(globalThis);
