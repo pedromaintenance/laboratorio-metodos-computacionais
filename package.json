@@ -1,6 +1,6 @@
 {
   "name": "laboratorio-metodos-computacionais",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,9 @@
     "@codemirror/language": "6.12.4",
     "@codemirror/autocomplete": "6.20.3",
     "@lezer/highlight": "1.2.3",
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "browsercc": "0.1.1",
+    "@bjorn3/browser_wasi_shim": "0.4.2"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
