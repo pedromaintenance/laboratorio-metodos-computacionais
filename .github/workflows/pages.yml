@@ -31,6 +31,8 @@ jobs:
           node tests/matrices.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
+      - name: Validar conversão e ferramentas Studio
+        run: node tests/studio.mjs
       - name: Compilar módulos e copiar fontes KaTeX
         run: |
           npm run build
