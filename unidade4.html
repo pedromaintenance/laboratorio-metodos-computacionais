@@ -14,7 +14,7 @@
 <section id="gloss" data-view hidden><h2>04 · Glossário</h2><label>Pesquisar<input id="search" type="search"></label><div id="glossList" class="gloss"></div></section>
 <footer>Referência: eBook Métodos Computacionais, Unidade 4, pp. 145–178. Exemplos originais; os dados de entrada são editáveis. <a href="https://github.com/pedromaintenance/laboratorio-metodos-computacionais">Repositório</a></footer></main>
 <dialog id="dialog"><div class="split"><h3 id="termTitle"></h3><button id="close">Fechar</button></div><p id="termText"></p></dialog>
-<script src="./src/studio.js"></script><script src="./src/study.js"></script><script src="./src/academy.js"></script><script src="./src/spectral.js"></script><script src="./src/spectral-ui.js"></script><script src="./src/ebook-examples.js"></script><script src="./src/vault.js"></script><script src="./src/unit4.js"></script><script src="./src/advanced.js"></script><script src="./src/c-runtime.js"></script><script>
+<script src="./src/studio.js"></script><script src="./src/study.js"></script><script src="./src/academy.js"></script><script src="./src/spectral.js"></script><script src="./src/spectral-ui.js"></script><script src="./src/ebook-examples.js"></script><script src="./src/vault.js"></script><script src="./src/unit4.js"></script><script src="./src/advanced.js"></script><script src="./src/adaptive.js"></script><script src="./src/adaptive-ui.js"></script><script src="./src/c-runtime.js"></script><script>
 "use strict";
 const P=PMUnit4,$=id=>document.getElementById(id),mk=(tag,t,c)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(c)e.className=c;return e;};
 const info={
@@ -105,5 +105,5 @@ if(window.PMEbook)PMEbook.mount($("setup"),"unit4",r=>{
 })();
 
 
-PMSpectralUI.mountFFT($("setup"));
+PMSpectralUI.mountFFT($("setup"));PMAdaptiveUI.mount($("setup"));
 </script><script src="./src/pwa.js"></script></body></html>
