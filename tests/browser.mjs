@@ -20,7 +20,7 @@ try{
   await nav("index.html");await page.locator("#generate").click();await page.waitForFunction(()=>document.getElementById("status").className==="ok");assert.ok(Math.abs(Number(await page.locator("#root").innerText())-1.52138)<.01);
   await nav("matrizes.html");await page.locator("#solve").click();assert.equal(await page.locator("#kind").innerText(),"SPD");assert.ok(Number(await page.locator("#resid").innerText())<1e-6);
   await nav("unidade4.html");await page.locator("#method").selectOption("s13");await page.locator("#solve").click();assert.ok((await page.locator("#summary").innerText()).includes("0.333333"));await page.locator('[data-page="setup"]').click();await page.locator("#quadMode").selectOption("table");await page.locator("#solve").click();assert.ok((await page.locator("#summary").innerText()).includes("72"));
-  await nav("fundamentos.html");await page.locator('[data-page="numbers"]').click();assert.ok((await page.locator("#baseOutput").innerText()).includes("3.25"));
+  await nav("fundamentos.html");await page.locator('[data-page="numbers"]').click();assert.ok((await page.locator("#baseOutput").innerText()).includes("3.25"));await page.locator("#ieeeCompare").click();assert.ok((await page.locator("#ieeeOutput").innerText()).includes("3FB999999999999A"));await page.locator("#ieeeMode").selectOption("hex");await page.locator("#ieeeInput").fill("00000001");await page.locator("#ieeeRun").click();assert.ok((await page.locator("#ieeeOutput").innerText()).includes("subnormal"));await page.locator('[data-page="errors"]').click();await page.locator("#uncRho").fill("1");await page.locator("#uncRun").click();assert.ok((await page.locator("#uncOutput").innerText()).includes("0.8"));
   await nav("estudos.html");await page.locator("#topic").selectOption("unit4");await page.locator("#count").selectOption("4");await page.locator("#start").click();await page.locator("#prompt").waitFor({state:"visible"});assert.ok((await page.locator("#prompt").innerText()).length>10);
   assert.deepEqual(errors,[],"Uncaught browser errors at viewport "+width);
   await ctx.close();console.log("OK: cinco páginas e cálculos básicos em "+width+"px (sem CDN).");
@@ -32,6 +32,6 @@ try{
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
  await ctx.setOffline(true);
  await page.goto(base+"unidade4.html");await page.locator("#method").selectOption("s13");await page.locator("#solve").click();assert.ok((await page.locator("#summary").innerText()).includes("0.333333"));
- await page.goto(base+"fundamentos.html");assert.ok((await page.locator("h1").innerText()).includes("Fundamentos"));
+ await page.goto(base+"fundamentos.html");assert.ok((await page.locator("h1").innerText()).includes("Fundamentos"));await page.locator('[data-page="numbers"]').click();await page.locator("#ieeeCompare").click();assert.ok((await page.locator("#ieeeOutput").innerText()).includes("3DCCCCCD"));
  await ctx.close();console.log("OK: Service Worker ativo e navegação/cálculo offline.");
 }finally{if(browser)await browser.close();server.kill();}
