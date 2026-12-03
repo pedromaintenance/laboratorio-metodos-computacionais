@@ -224,3 +224,11 @@ Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não subst
 - Matrizes → Pesquisa autovalores: rotações de Jacobi para matrizes simétricas reais de ordem 2–8, maior elemento fora da diagonal, tolerância relativa à escala, autovalores ordenados, vetores normalizados, resíduos e ortogonalidade. Exemplo de duas massas unitárias e matriz de rigidez [[2,-1],[-1,2]], frequências angulares sqrt(lambda). Não resolve matrizes gerais ou problemas generalizados com massa arbitrária; valores repetidos admitem bases diferentes.
 - Gráficos SVG locais, CSV de etapas/bins e modelos C99 editáveis e exportáveis. Não integrados à biblioteca de sessões ou Academy. A execução do C exportado não alimenta os gráficos.
 - Testes locais: FFT contra DFT direta, tons conhecidos, DC, Nyquist, RMS, autovalores analíticos, resíduos e ortogonalidade. CI inclui dois modelos C compilados com GCC, Chromium desktop/mobile e cálculo FFT offline. A v2.6 teve build e deploy confirmados; a v2.7 depende do resultado da execução de publicação.
+
+
+## Versão 2.8 — Adaptive Studio
+
+- Unidade 4 → Pesquisa adaptativa: Simpson adaptativo por subdivisão binária, reaproveitamento de avaliações, correção de Richardson e divisão do orçamento absoluto. Até 4096 painéis e profundidade 24; indica limites atingidos. Soma de indicadores locais não é garantia rigorosa de erro global (picos estreitos, singularidades e oscilações podem escapar).
+- RK4 escalar adaptativo por duplicação de passo e correção de Richardson; comparação de um passo completo com dois meios passos, erro local estimado por diferença/15, orçamento atol + rtol*max(|y|,|candidato|). Controlador de potência 1/5 com segurança e limites de crescimento. Até 2000 tentativas, passos aceitos/rejeitados, integração reversa, referência opcional. Não é Dormand-Prince, não se destina a EDOs rígidas; tolerâncias locais não certificam erro global.
+- Gráficos locais, tabelas de decisões, CSV, dois modelos C99 comentados editáveis/exportáveis. Os complementos não integram Academy/vault, e a simulação visual não usa o C editado. CI inclui regressões, execução dos modelos em GCC e testes de interface/offline.
+- Versão 2.7: build, deploy e verificação pública das cinco páginas aprovados na execução 171.
