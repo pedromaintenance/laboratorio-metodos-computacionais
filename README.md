@@ -128,3 +128,15 @@ Validação realizada nesta revisão: sintaxe HTML/JS e IDs, 12 casos de raízes
 - Bibliotecas sob demanda, sem alteração dos motores. O tema PMDS está aplicado às novas ferramentas.
 - Testes: estrutura dos oito diagramas, importação de coeficientes e rejeição de células inválidas, busca sem acentos, abas de exportação matricial, 12 regressões de raízes e dois casos de falha. A renderização Mermaid, a edição Tabulator, a busca fuzzy com Fuse e a leitura/escrita real de XLSX ainda requerem teste em navegador. Deploy não confirmado nesta sessão.
 - Próximas etapas: tutoriais guiados, histórico de experimentos, PWA, relatórios e execução real de C.
+
+
+## Versão 1.9 — PM Academy
+
+- Terceira bancada: `estudos.html`, com navegação responsiva entre Raízes, Matrizes e Estudos.
+- Banco original de 32 questões complementares, quatro para cada um dos oito métodos. Questões conceituais e numéricas com resposta explicada; não são questões oficiais de avaliação.
+- Prática com correção imediata e simulado com correção ao final. Seleção aleatória das questões por método, família ou banco completo; revisão apenas dos erros.
+- Histórico local (até 100 sessões e 100 experimentos), acertos por método, exportação JSON e limpeza mediante confirmação. Não há sincronização de aparelhos; o histórico não é enviado ao servidor.
+- Relatórios de prática nas duas bancadas: HTML imprimível com objetivo, parâmetros, resultado, tabelas e código C. Para PDF, abra o arquivo e use Imprimir / salvar PDF. Raízes incluem o código executado pelo interpretador; matrizes incluem o modelo C correspondente, não executado no navegador. Não é preenchimento automático do modelo acadêmico institucional.
+- Registro manual do resumo dos experimentos na tela de resultados. O histórico não restaura o experimento completo.
+- Testes realizados: 32 respostas, filtros, correção, armazenamento simulado, métricas, escape HTML e sintaxe/IDs das três páginas; 12 regressões de raízes, 2 casos de falha e 4 casos matriciais. `tests/academy.mjs` integra o CI. Auditoria visual, teste de impressão em navegador e deploy ainda não confirmados.
+- Próximas etapas: PWA offline, histórico com recuperação completa, compilador C real e depurador.
