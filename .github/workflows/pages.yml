@@ -22,7 +22,7 @@ jobs:
       - name: Preparar site
         run: |
           mkdir -p _site
-          cp index.html matrizes.html estudos.html unidade4.html manifest.webmanifest sw.js _site/
+          cp index.html matrizes.html estudos.html unidade4.html fundamentos.html manifest.webmanifest sw.js _site/
           mkdir -p _site/src
           cp src/*.js src/*.css _site/src/
       - name: Validar regressões do laboratório
@@ -33,6 +33,7 @@ jobs:
           node tests/academy.mjs
           node tests/vault.mjs
           node tests/unit4.mjs
+          node tests/foundations.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
       - name: Validar conversão e ferramentas Studio
