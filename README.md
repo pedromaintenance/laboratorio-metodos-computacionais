@@ -179,3 +179,13 @@ Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não subst
 - Unidade 4 integrada à biblioteca de sessões IndexedDB e registro de experimentos, com JSON e reabertura sem execução automática.
 - [Auditoria curricular](docs/AUDITORIA_CURRICULAR.md): mapa por páginas, cobertura e pendências; não equivale à reprodução completa dos exemplos.
 - Testes executados: testes de fundamentos, validação de quadratura tabulada e sessão Unidade 4, testes das 80 questões e histórico, sintaxe e IDs das cinco páginas, 12 regressões de raízes e 2 falhas, 4 métodos matriciais. CI atualizado. Deploy, navegador real, impressão e compilação Clang/WASI continuam sem confirmação.
+
+
+## Versão 2.3 — Textbook Edition
+
+- Catálogo de 30 configurações do eBook (pp. 106–178), distribuídas pelas bancadas de raízes, matrizes e Unidade 4. O RK4 com condição inicial interna é separado em dois segmentos. Os dados tabulados foram transcritos das páginas renderizadas; os alvos adicionais e as escolhas computacionais estão indicados nas notas.
+- Comparação opcional com referência numérica ou função de referência para EDOs; apresenta erro absoluto, relativo e máximo nos nós, quando aplicável. As referências são informadas pelo usuário ou preset e não são verificadas simbolicamente.
+- Newton-Gregory e Lagrange: expansão algébrica do polinômio, contribuições dos termos, coeficientes e desvio máximo nos nós. Avaliação principal conserva o algoritmo original.
+- Fluxogramas didáticos das nove modalidades da Unidade 4, totalizando 17 fluxogramas com os anteriores.
+- Diferenças em relação ao livro: contagem de nós/subintervalos nos exemplos de quadratura; secantes com dois pontos móveis, ao contrário das tabelas que conservam um extremo; arredondamento em precisão dupla; pivotamento parcial. No primeiro sistema de Gauss (pp. 125–126), a solução verificada (1,-2,1) satisfaz as equações originais, ao contrário da resposta publicada (-5,-2,7). A quadratura de ln(x) por Simpson 1/3 no intervalo [1,1.6] com seis subintervalos fornece 0.15200498085, não 0.1525.
+- Validação realizada: execução numérica das 30 configurações, comparação de resultados selecionados, sintaxe e IDs das três bancadas e teste dos coeficientes de Newton-Gregory e Lagrange. O teste tests/ebook.mjs foi incorporado ao CI. Ainda não há confirmação da publicação nem da execução real das bibliotecas no navegador. A referência opcional da Unidade 4 não integra o salvamento de sessão.
