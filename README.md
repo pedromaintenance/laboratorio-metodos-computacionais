@@ -97,3 +97,23 @@ Implementação e textos originais; não inclui arquivos didáticos protegidos. 
 - Nos métodos matriciais, as constantes são emitidas com a representação decimal mais curta que preserva o valor de precisão dupla; inteiros em arrays double usam sufixo decimal .0. Isso evita sequências desnecessárias como 1.0000000000000000e+1.
 - Comentários integram o código copiado e exportado. Para atualizar um código já editado manualmente, regenere o modelo (substitui as edições).
 - Validação: execução dos quatro métodos de raízes antes e depois da anotação com saídas idênticas; geração dos quatro modelos matriciais e solução do caso 3×3. A compilação C nativa permanece coberta pelo workflow de testes, ainda sem confirmação de execução desta revisão.
+
+
+## Versão 1.6 — PM Studio
+
+A interface compartilhada `src/studio.css` preserva o PMDS e acrescenta hierarquia visual, ícones, controles responsivos e realce dos comentários. `src/studio.js` contém extensões opcionais; os oito algoritmos e a execução C didática mantêm sua independência.
+
+- **Lucide:** ícones da navegação e dos comandos.
+- **Web Awesome:** tooltips dos novos controles, com fallback nativo.
+- **Motion:** transições breves entre telas, respeitando preferência por movimento reduzido.
+- **Floating UI:** glossário contextual ancorado ao código em telas grandes; no celular permanece a janela de definição. Se a biblioteca falhar, mantém-se a definição original.
+- **MathLive + Math.js:** assistente de expressão em x com teclado matemático, importação de expressão C suportada, conversão validada para C, primeira e segunda derivadas quando suportadas. O conversor aceita uma lista limitada de operadores, constantes e funções; não avalia atribuições, comandos ou funções arbitrárias. Literais inteiros são emitidos como doubles para evitar divisão inteira em C. A derivada é aplicada somente por solicitação.
+- **JSXGraph:** geometria experimental em raízes, com pontos arrastáveis sobre f(x); aplica limites/chute ao formulário mediante comando explícito. A geometria da execução registrada permanece no gráfico ECharts.
+- **Plotly.js:** visualização sob demanda dos três planos de sistemas 3×3; o ponto de interseção única usa a solução direta. Sistemas sem solução única não recebem marcador de raiz.
+- **Math.js matricial:** transposta, inversa, determinante e verificação independente via LU; não substitui os quatro métodos.
+- **Colagem TSV:** importe a matriz aumentada de uma planilha, com dimensão de 2 a 8. Não exige biblioteca de grid.
+- **CodeMirror 6:** edição avançada também em matrizes, quando o bundle está disponível; não transforma a simulação matricial em compilação real de C.
+
+Bibliotecas externas são opcionais e fixadas por versão. As ferramentas que precisam delas avisam quando não carregam; o cálculo existente não depende dessas extensões. A publicação copia os dois arquivos Studio. Os testes `tests/studio.mjs` verificam conversão de AST, divisão real, rejeição de expressões arbitrárias, colagem, planos 3D e derivação real com Math.js no CI.
+
+Validação realizada nesta revisão: sintaxe HTML/JS e IDs, 12 casos de raízes e 2 falhas, 12 combinações de sistemas lineares, conversão AST, importação e equações dos planos. A integração real de bibliotecas no navegador, a compilação nativa no CI e o deploy ainda não foram confirmados. Tabulator, SheetJS, compilador C/WASM, terminal, PWA e demais etapas do roadmap não fazem parte desta entrega.
