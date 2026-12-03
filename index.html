@@ -357,7 +357,7 @@ let studioField=null,studioDeriv=null,studioPoints=null,studioGeometrySignature=
 function initStudioRoots(){
  if(!window.PMStudio)return;
  const P=window.PMStudio,st=$("studioMathStatus"),geo=$("studioGeoStatus");
- P.decorate();
+ P.decorate();P.initPolish();P.contextualGlossary(".study-term",raw=>{const g=lookupTerm(raw);return g?{name:g[0],description:g[3]}:null;},name=>{$("search").value=name;$("category").value="";$("only").checked=false;refreshGloss();goPage("glossario");});
  const msg=(el,text)=>{el.textContent=text;};
  function syncText(value){$("studioAscii").value=value;if(studioField)studioField.value=value;}
  function inputExpr(){return studioField?studioField.getValue("ascii-math"):$("studioAscii").value;}
