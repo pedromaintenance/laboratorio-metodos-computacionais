@@ -117,3 +117,14 @@ A interface compartilhada `src/studio.css` preserva o PMDS e acrescenta hierarqu
 Bibliotecas externas são opcionais e fixadas por versão. As ferramentas que precisam delas avisam quando não carregam; o cálculo existente não depende dessas extensões. A publicação copia os dois arquivos Studio. Os testes `tests/studio.mjs` verificam conversão de AST, divisão real, rejeição de expressões arbitrárias, colagem, planos 3D e derivação real com Math.js no CI.
 
 Validação realizada nesta revisão: sintaxe HTML/JS e IDs, 12 casos de raízes e 2 falhas, 12 combinações de sistemas lineares, conversão AST, importação e equações dos planos. A integração real de bibliotecas no navegador, a compilação nativa no CI e o deploy ainda não foram confirmados. Tabulator, SheetJS, compilador C/WASM, terminal, PWA e demais etapas do roadmap não fazem parte desta entrega.
+
+
+## Versão 1.8 — planilhas e estudo visual
+
+- **Tabulator 6.6.1:** grade editável dos coeficientes e de b, com desfazer/refazer. A grade é uma cópia; a ação Aplicar valida os valores e verifica se a matriz principal mudou. A tabela anterior continua disponível.
+- **SheetJS CE 0.20.3:** importação local de arquivos XLSX/XLS de até 5 MB, seleção de aba, matriz aumentada de 2 a 8 linhas, cabeçalho opcional x1…b. Fórmulas não são avaliadas: somente valores armazenados. Arquivos exportados de matrizes incluem parâmetros, resultado, operações/iterações, fatores LU e comparação quando disponíveis. Raízes exportam parâmetros, resultado, iterações e código C efetivamente executado.
+- **Mermaid 11.12.0:** oito fluxogramas dos modelos padrão, disponíveis nos formulários. Sequência textual de contingência. Não representa código editado manualmente.
+- **Fuse.js 7.1.0:** pesquisa aproximada no glossário com normalização de acentos, mantendo filtros existentes e busca literal quando a biblioteca não carregar.
+- Bibliotecas sob demanda, sem alteração dos motores. O tema PMDS está aplicado às novas ferramentas.
+- Testes: estrutura dos oito diagramas, importação de coeficientes e rejeição de células inválidas, busca sem acentos, abas de exportação matricial, 12 regressões de raízes e dois casos de falha. A renderização Mermaid, a edição Tabulator, a busca fuzzy com Fuse e a leitura/escrita real de XLSX ainda requerem teste em navegador. Deploy não confirmado nesta sessão.
+- Próximas etapas: tutoriais guiados, histórico de experimentos, PWA, relatórios e execução real de C.
