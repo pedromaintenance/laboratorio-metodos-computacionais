@@ -76,5 +76,5 @@ function mountEigen(host,get){
  o.finish(["Rotação","Máx. normalizado fora diagonal","p","q"],r.history,P.eigenCode(A,e,m),(r.converged?"Cálculo concluído.":"Limite atingido; solução não confirmada.")+" Autovetores têm sinal arbitrário; valores repetidos admitem bases diferentes. Frequências só são exibidas no exemplo com matriz de massa identidade e unidades coerentes.");
  }catch(e){o.st.textContent=e.message;}};
 }
-root.PMSpectralUI={mountFFT,mountEigen};
+root.PMSpectralUI={mountFFT,mountEigen,helpers:{el,fmt,field,num,button,panel,grid,metrics,table,outputs,plot}};
 })(globalThis);
