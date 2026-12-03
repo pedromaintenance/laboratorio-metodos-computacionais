@@ -107,6 +107,7 @@ function annotateRootCode(source,m,custom){
  [/^if \(\(f\(a\)>0\) == /,["Compara os sinais sem multiplicar valores potencialmente muito grandes.","Sinais iguais nao provam ausencia de raizes, mas nao garantem a bisseccao."]],
  [/^for \(int k=0;/,["Laco principal: k comeca em zero, k<max limita as repeticoes e k++ incrementa k.","Cada passagem produz uma linha de resultados, se os valores forem validos."]],
  [/^x = b;/,["A secante usa b como aproximacao atual; guarda esse valor em x."]],
+ [/^x = next;/,["Atualiza x para iniciar a proxima iteracao."]],
  [/^x = /,["Calcula o ponto de teste pela expressao de iteracao informada.",custom?"Expressao experimental: pode nao manter as propriedades da bisseccao.":"Na bisseccao padrao, o ponto e o meio do intervalo: (a+b)/2."]],
  [/^next = x;/,["A aproximacao candidata coincide com o ponto de teste atual."]],
  [/^fa = f\(a\)/,["Avalia f no ponto anterior para calcular a inclinacao da secante."]],
@@ -134,8 +135,7 @@ function annotateRootCode(source,m,custom){
  [/^if \(\(f\(a\)>0\) != /,["Se f(a) e f(x) possuem sinais opostos, conserva [a,x]."]],
  [/^else a = x;/,["Caso contrario, conserva [x,b]. Na formula padrao, a raiz permanece no intervalo."]],
  [/^a = b;/,["Desloca o par de pontos: a recebe a aproximacao anterior b."]],
- [/^b = next;/,["b recebe a nova aproximacao; a proxima secante passa por a e b."]],
- [/^x = next;/,["Atualiza x para iniciar a proxima iteracao."]]
+ [/^b = next;/,["b recebe a nova aproximacao; a proxima secante passa por a e b."]]
  ];
  const header=["/*"," * PEDRO MAINTENANCE LAB | "+methodNames[m]," * Objetivo: "+goals[m]," * Modelo C99 didatico. Compile externamente com gcc arquivo.c -lm."," * No laboratorio, o codigo usa um subconjunto numerico de C."," * Comentarios nao sao instrucoes e nao alteram os calculos."," */",""].join("\n");
  return header+source.split("\n").map(line=>{const t=line.trim(),rule=rules.find(([re])=>re.test(t));if(!rule)return line;const indent=line.match(/^\s*/)[0];return rule[1].map(c=>indent+"// "+c).join("\n")+"\n"+line;}).join("\n");
