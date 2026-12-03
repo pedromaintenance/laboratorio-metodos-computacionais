@@ -7,9 +7,10 @@ const matrixFields=["eps","max","stop","pivot","digits"];
 const validString=(v,n)=>typeof v==="string"&&v.length<=n;
 const finite=v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=1e100;
 function validate(d){
- if(!d||d.schema!==SCHEMA||!["roots","matrix"].includes(d.kind)||!validString(d.title,120)||!d.title.trim()||!validString(d.id,100)||!/^[a-zA-Z0-9-]+$/.test(d.id)||!validString(d.date,40)||!Number.isFinite(Date.parse(d.date)))throw Error("Sessão inválida.");
- const p=d.payload;if(!p||!Number.isInteger(p.method)||p.method<0||p.method>3||!validString(p.code,50000)||!p.fields)throw Error("Dados do experimento inválidos.");
+ if(!d||d.schema!==SCHEMA||!["roots","matrix","unit4"].includes(d.kind)||!validString(d.title,120)||!d.title.trim()||!validString(d.id,100)||!/^[a-zA-Z0-9-]+$/.test(d.id)||!validString(d.date,40)||!Number.isFinite(Date.parse(d.date)))throw Error("Sessão inválida.");
+ const p=d.payload;if(!p||(d.kind==="unit4"?!["mmq","mmqc","ng","lag","euler","rk4","trap","s13","s38"].includes(p.method):!Number.isInteger(p.method)||p.method<0||p.method>3)||!validString(p.code,50000)||!p.fields)throw Error("Dados do experimento inválidos.");
  if(d.kind==="roots"){if(p.schema!=="pm-lab-session-v1"||rootFields.some(k=>!validString(p.fields[k],10000)))throw Error("Campos de raízes inválidos.");}
+ else if(d.kind==="unit4"){if(p.schema!=="pm-unit4-session-v1"||["points","target","f","a","b","n","y0","degree","quadMode"].some(k=>!validString(p.fields[k],k==="points"?100000:10000))||!["function","table"].includes(p.fields.quadMode))throw Error("Campos da Unidade 4 inválidos.");}
  else{const n=p.A?.length;if(p.schema!=="pm-matrix-session-v1"||!Number.isInteger(n)||n<2||n>8||!p.A.every(r=>Array.isArray(r)&&r.length===n&&r.every(finite))||!Array.isArray(p.b)||p.b.length!==n||!p.b.every(finite)||!Array.isArray(p.x0)||p.x0.length!==n||!p.x0.every(finite)||matrixFields.some(k=>!validString(p.fields[k],100))||!["both","step","fixed"].includes(p.fields.stop))throw Error("Campos matriciais inválidos.");}
  if(JSON.stringify(d).length>MAX)throw Error("Sessão muito grande.");return d;
 }
