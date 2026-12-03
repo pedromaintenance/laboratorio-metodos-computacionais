@@ -216,3 +216,11 @@ Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não subst
 - CSV, modelo C editável e exportável e terminal experimental. Cálculos visuais independentes do código editado. Ferramentas locais, sem CDN; sessões e Academy dos complementos ainda não integradas.
 - Correção da regressão de interface da execução 151: navegação de raízes duplicada em desktop/mobile, seletor agora restringe-se a elementos visíveis. CI preservado.
 - Testes de motor: exatidão polinomial Gauss, integral reversa, comparação de custo, Euler/RK4 e oscilador com solução analítica, validação de parâmetros. CI inclui três modelos C com GCC e testes Chromium desktop/mobile/offline.
+
+
+## Versão 2.7 — Spectral Studio
+
+- Unidade 4 → Pesquisa FFT: transformada radix-2 de sinais reais com 2–4096 amostras uniformes em potência de dois, gerador de dois tons ou colagem de amostras, janelas retangular/Hann periódica, remoção opcional da média, ganho coerente, espectro unilateral de amplitude de pico, componentes real/imaginária e fase. Resolução fs/N, Nyquist fs/2, RMS e média originais. Gráficos de tempo e frequência e até 10 máximos locais. Não é PSD, não corrige aliasing, não diagnostica falhas; picos podem ser ruído e tons fora dos bins têm amplitude aproximada.
+- Matrizes → Pesquisa autovalores: rotações de Jacobi para matrizes simétricas reais de ordem 2–8, maior elemento fora da diagonal, tolerância relativa à escala, autovalores ordenados, vetores normalizados, resíduos e ortogonalidade. Exemplo de duas massas unitárias e matriz de rigidez [[2,-1],[-1,2]], frequências angulares sqrt(lambda). Não resolve matrizes gerais ou problemas generalizados com massa arbitrária; valores repetidos admitem bases diferentes.
+- Gráficos SVG locais, CSV de etapas/bins e modelos C99 editáveis e exportáveis. Não integrados à biblioteca de sessões ou Academy. A execução do C exportado não alimenta os gráficos.
+- Testes locais: FFT contra DFT direta, tons conhecidos, DC, Nyquist, RMS, autovalores analíticos, resíduos e ortogonalidade. CI inclui dois modelos C compilados com GCC, Chromium desktop/mobile e cálculo FFT offline. A v2.6 teve build e deploy confirmados; a v2.7 depende do resultado da execução de publicação.
