@@ -2,21 +2,21 @@
 (function(root){
 "use strict";
 const F={sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,log:Math.log,log10:Math.log10,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,fabs:Math.abs,pow:Math.pow};
-function expr(raw){
+function expr(raw,allowZ=false){
  const s=String(raw).trim();if(!s||s.length>300)throw Error("Expressão vazia ou muito longa.");
  const re=/\s*(?:(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?|([A-Za-z_]\w*)|([+\-*/^(),]))/gy,t=[];let pos=0;
  while(pos<s.length){re.lastIndex=pos;const m=re.exec(s);if(!m)throw Error("Expressão inválida na posição "+pos);t.push(m[1]?{n:Number(m[1]+(m[2]||""))}:m[3]||m[4]);pos=re.lastIndex;}
  let i=0;const take=k=>t[i]===k?(i++,true):false,need=k=>{if(!take(k))throw Error("Esperado "+k);};
- function atom(){let v=t[i++];if(v&&typeof v==="object"){if(!Number.isFinite(v.n))throw Error("Número inválido.");return v;}if(v==="("){const a=sum();need(")");return a;}if(["x","y","pi","PI","M_PI","e","E"].includes(v))return {v};if(Object.hasOwn(F,v)){need("(");const a=[sum()];if(v==="pow"){need(",");a.push(sum());}need(")");return {f:v,a};}throw Error("Símbolo não permitido: "+v);}
+ function atom(){let v=t[i++];if(v&&typeof v==="object"){if(!Number.isFinite(v.n))throw Error("Número inválido.");return v;}if(v==="("){const a=sum();need(")");return a;}if(["x","y","pi","PI","M_PI","e","E"].includes(v)||allowZ&&v==="z")return {v};if(Object.hasOwn(F,v)){need("(");const a=[sum()];if(v==="pow"){need(",");a.push(sum());}need(")");return {f:v,a};}throw Error("Símbolo não permitido: "+v);}
  function power(){const a=atom();return take("^")?{op:"^",a,b:unary()}:a;}
  function unary(){if(take("-"))return {op:"neg",a:unary()};if(take("+"))return unary();return power();}
  function product(){let a=unary();while(t[i]==="*"||t[i]==="/"){const op=t[i++];a={op,a,b:unary()};}return a;}
  function sum(){let a=product();while(t[i]==="+"||t[i]==="-"){const op=t[i++];a={op,a,b:product()};}return a;}
  const ast=sum();if(i!==t.length)throw Error("Expressão incompleta ou operador ausente.");
  const num=v=>{const s=String(v);return /[.eE]/.test(s)?s:s+".0";};
- function ev(n,x,y){if("n"in n)return n.n;if(n.v)return n.v==="x"?x:n.v==="y"?y:/^(e|E)$/.test(n.v)?Math.E:Math.PI;if(n.f)return F[n.f](...n.a.map(a=>ev(a,x,y)));const a=ev(n.a,x,y);if(n.op==="neg")return -a;const b=ev(n.b,x,y);return n.op==="^"?a**b:n.op==="+"?a+b:n.op==="-"?a-b:n.op==="*"?a*b:a/b;}
- function code(n){if("n"in n)return num(n.n);if(n.v)return n.v==="x"||n.v==="y"?n.v:/^(e|E)$/.test(n.v)?"2.718281828459045":"3.141592653589793";if(n.f)return (n.f==="abs"?"fabs":n.f)+"("+n.a.map(code).join(", ")+")";if(n.op==="neg")return "(-"+code(n.a)+")";return n.op==="^"?"pow("+code(n.a)+", "+code(n.b)+")":"("+code(n.a)+" "+n.op+" "+code(n.b)+")";}
- return {f:(x,y=NaN)=>ev(ast,x,y),c:code(ast)};
+ function ev(n,x,y,z){if("n"in n)return n.n;if(n.v)return n.v==="x"?x:n.v==="y"?y:n.v==="z"?z:/^(e|E)$/.test(n.v)?Math.E:Math.PI;if(n.f)return F[n.f](...n.a.map(a=>ev(a,x,y,z)));const a=ev(n.a,x,y,z);if(n.op==="neg")return -a;const b=ev(n.b,x,y,z);return n.op==="^"?a**b:n.op==="+"?a+b:n.op==="-"?a-b:n.op==="*"?a*b:a/b;}
+ function code(n){if("n"in n)return num(n.n);if(n.v)return ["x","y","z"].includes(n.v)?n.v:/^(e|E)$/.test(n.v)?"2.718281828459045":"3.141592653589793";if(n.f)return (n.f==="abs"?"fabs":n.f)+"("+n.a.map(code).join(", ")+")";if(n.op==="neg")return "(-"+code(n.a)+")";return n.op==="^"?"pow("+code(n.a)+", "+code(n.b)+")":"("+code(n.a)+" "+n.op+" "+code(n.b)+")";}
+ return {f:(x,y=NaN,z=NaN)=>ev(ast,x,y,z),c:code(ast)};
 }
 const methods=[["mmq","Mínimos Quadrados · discreto","Ajuste","146–149"],["mmqc","Mínimos Quadrados · contínuo","Ajuste","149–150"],["ng","Newton-Gregory","Interpolação","153–156"],["lag","Lagrange","Interpolação","157–159"],["euler","Euler","EDO","162–165"],["rk4","Runge-Kutta 4","EDO","166–168"],["trap","Trapézio","Integração","171–172"],["s13","Simpson 1/3","Integração","173–175"],["s38","Simpson 3/8","Integração","176–178"]];
 const check=v=>{if(!Number.isFinite(v))throw Error("Valor não finito: verifique domínio, passo e coeficientes.");return v;};
