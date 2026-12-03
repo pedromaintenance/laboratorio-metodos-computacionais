@@ -24,7 +24,7 @@ jobs:
           mkdir -p _site
           cp index.html matrizes.html _site/
           mkdir -p _site/src
-          cp src/matrix-engine.js _site/src/
+          cp src/matrix-engine.js src/studio.js src/studio.css _site/src/
       - name: Validar regressões do laboratório
         run: |
           node tests/smoke.mjs
