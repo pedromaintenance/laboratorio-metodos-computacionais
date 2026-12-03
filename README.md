@@ -168,3 +168,14 @@ Bancada [Unidade 4](https://pedromaintenance.github.io/laboratorio-metodos-compu
 - Testes executados nesta revisão: nove casos numéricos, quatro condições inválidas e integração reversa RK4; sintaxe e IDs da nova página. CI inclui compilação GCC dos nove modelos. Build e execução real Clang/WASI, renderização no navegador e deploy ainda não confirmados.
 
 Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não substitui a leitura da disciplina.
+
+
+## Versão 2.2 — fundamentos e auditoria curricular
+
+- Nova área [Fundamentos](https://pedromaintenance.github.io/laboratorio-metodos-computacionais/fundamentos.html): síntese das unidades 1 e 2, conversões inteiras/fracionárias entre bases 2, 8, 10 e 16, bits/bytes, simulador F normalizado, aritmética quantizada, arredondamento para par e truncamento, erros absoluto/relativo/percentual, algarismos significativos e série de Taylor de exp. Os cálculos posicionais e decimais usam BigInt/racionais; Taylor usa precisão dupla.
+- Oito exemplos C básicos editáveis cobrindo tipos, constantes, printf, scanf, operadores, if/else, switch, for, while, do-while, funções, arrays e matrizes. Execução real depende do compilador experimental da versão anterior.
+- Quadratura tabulada em Trapézio, Simpson 1/3 e 3/8, com validação de nós igualmente espaçados, tabela de pesos, código C e exportações.
+- PM Academy: 80 questões originais em 20 temas; 16 questões de fundamentos, 32 de raízes e matrizes e 32 da Unidade 4 complementar. Filtros e histórico ampliados.
+- Unidade 4 integrada à biblioteca de sessões IndexedDB e registro de experimentos, com JSON e reabertura sem execução automática.
+- [Auditoria curricular](docs/AUDITORIA_CURRICULAR.md): mapa por páginas, cobertura e pendências; não equivale à reprodução completa dos exemplos.
+- Testes executados: testes de fundamentos, validação de quadratura tabulada e sessão Unidade 4, testes das 80 questões e histórico, sintaxe e IDs das cinco páginas, 12 regressões de raízes e 2 falhas, 4 métodos matriciais. CI atualizado. Deploy, navegador real, impressão e compilação Clang/WASI continuam sem confirmação.
