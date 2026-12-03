@@ -34,6 +34,7 @@ jobs:
           node tests/vault.mjs
           node tests/unit4.mjs
           node tests/foundations.mjs
+          node tests/precision.mjs
           node tests/ebook.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
