@@ -206,3 +206,13 @@ Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não subst
 - Painel Pesquisa na bancada matricial: estimativa de κ∞ por inversa calculada com Gauss e pivotamento, matriz escalonada internamente, perturbação de uma componente de b em unidades de ‖b‖∞. Compara solução original e perturbada, amplificação, limite de erro direto relativo para A fixa, erro retroativo e residual da inversa. Usa tolerância de pivô do formulário; pode rejeitar matrizes numericamente singulares. Norma infinito da matriz de iteração de Jacobi fornece condição suficiente quando menor que 1.
 - Sem dependências externas nas novas ferramentas; Canvas e DOM locais. Análises independentes das simulações e do C, não salvas nas sessões.
 - Testes locais: 1377 configurações Newton, estados de falha, sensibilidade analítica, identidade, diagonal, matriz quase singular, invariância por escala e rejeição de dados inválidos. Testes Chromium foram ampliados; publicação depende do workflow.
+
+
+## Versão 2.6 — Advanced Numerical Studio
+
+- Pesquisa complementar em Unidade 4: Gauss-Legendre composto de ordem 2 a 5 (até 200 painéis), nós/pesos transformados, tabela de contribuições, gráfico local e modelo C99 comentado. Exatidão polinomial até grau 2q−1 em aritmética exata; não é garantia de precisão para toda função.
+- Comparação Trapézio, Simpson 1/3, 3/8 e Gauss-Legendre: integral, quantidade de avaliações de f por regra e erro absoluto frente a referência opcional. Custo é contagem de avaliações, não medição de tempo; métodos podem ter orçamentos diferentes.
+- Sistemas de duas EDOs escalares acopladas y′=f(x,y,z), z′=g(x,y,z), Euler explícito e RK4 clássico. Passo com sinal, atualização simultânea de componentes, tabela dos estágios, gráficos e comparação com referências opcionais e custo em avaliações escalares. Exemplo de oscilador harmônico. Não inclui sistemas de dimensão arbitrária, métodos implícitos ou adaptativos.
+- CSV, modelo C editável e exportável e terminal experimental. Cálculos visuais independentes do código editado. Ferramentas locais, sem CDN; sessões e Academy dos complementos ainda não integradas.
+- Correção da regressão de interface da execução 151: navegação de raízes duplicada em desktop/mobile, seletor agora restringe-se a elementos visíveis. CI preservado.
+- Testes de motor: exatidão polinomial Gauss, integral reversa, comparação de custo, Euler/RK4 e oscilador com solução analítica, validação de parâmetros. CI inclui três modelos C com GCC e testes Chromium desktop/mobile/offline.
