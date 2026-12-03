@@ -30,8 +30,8 @@ if not re.fullmatch(r"[A-Za-z0-9-]+",rev):
     raise ValueError("Invalid build revision")
 worker=site/"sw.js"
 worker.write_text(worker.read_text().replace("__PM_BUILD_ID__",rev),encoding="utf-8")
-assets=sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file() and p.name not in ("sw.js","precache.json"))
-required={"index.html","matrizes.html","estudos.html","enhancements.js","katex.min.css","manifest.webmanifest","src/academy.js","src/pwa.js","src/vault.js","icons/icon-192.png","icons/icon-512.png"}
+assets=sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file() and p.name not in ("sw.js","precache.json") and "compiler" not in p.relative_to(site).parts)
+required={"index.html","matrizes.html","estudos.html","unidade4.html","src/unit4.js","src/c-runtime.js","src/c-runtime-worker.js","enhancements.js","katex.min.css","manifest.webmanifest","src/academy.js","src/pwa.js","src/vault.js","icons/icon-192.png","icons/icon-512.png"}
 assert required.issubset(assets), required-set(assets)
 assert any(p.startswith("fonts/") for p in assets)
 (site/"precache.json").write_text(json.dumps(assets),encoding="utf-8")
