@@ -197,3 +197,12 @@ Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não subst
 - Em Fundamentos → Erros: propagação de incertezas padrão de duas grandezas por soma, diferença, produto e quociente. Derivadas de sensibilidade analíticas, correlação rho, termo cruzado, incerteza padrão combinada, relativa, expandida e intervalo y ± U. Aproximação de primeira ordem; não fornece probabilidade de abrangência garantida. Advertências para denominador próximo de zero e termo de segunda ordem do produto. Referência complementar: NIST TN 1297, apêndice A e seção 6.
 - Ambas as ferramentas funcionam sem CDN. Integração com precache e testes Chromium. Testes de motor: 402 comparações nativas IEEE, limites, empates exatos, subnormais, erro racional, quatro operações de propagação e correlações.
 - Na v2.3.1, execução 131 do Actions confirmou Chromium em 1280/390 px sem CDN, navegação e cálculo offline, build, deploy e revisão das cinco páginas no endereço público. A v2.4 exige as mesmas verificações mais os testes específicos de precisão.
+
+
+## Versão 2.5 — Stability Studio
+
+- Painel Pesquisa na bancada de raízes: grade real de 81 chutes iniciais × 17 fatores de relaxação (0,2–1,8), Newton padrão com amortecimento x seguinte = x − λ f/f′, critério de resíduo absoluto. Mapa por número de passos e estados de falha, seleção por toque ou linha/coluna. Não utiliza o C editado nem comprova a convergência global ou a existência de raiz.
+- Sensibilidade da raiz à perturbação aditiva f(x)+δ: comparação da previsão −δ/f′(r) com deslocamento numérico; exige raiz de referência convergida e derivada não nula. A tolerância de resíduo não é erro direto.
+- Painel Pesquisa na bancada matricial: estimativa de κ∞ por inversa calculada com Gauss e pivotamento, matriz escalonada internamente, perturbação de uma componente de b em unidades de ‖b‖∞. Compara solução original e perturbada, amplificação, limite de erro direto relativo para A fixa, erro retroativo e residual da inversa. Usa tolerância de pivô do formulário; pode rejeitar matrizes numericamente singulares. Norma infinito da matriz de iteração de Jacobi fornece condição suficiente quando menor que 1.
+- Sem dependências externas nas novas ferramentas; Canvas e DOM locais. Análises independentes das simulações e do C, não salvas nas sessões.
+- Testes locais: 1377 configurações Newton, estados de falha, sensibilidade analítica, identidade, diagonal, matriz quase singular, invariância por escala e rejeição de dados inválidos. Testes Chromium foram ampliados; publicação depende do workflow.
