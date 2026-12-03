@@ -22,9 +22,9 @@ jobs:
       - name: Preparar site
         run: |
           mkdir -p _site
-          cp index.html matrizes.html estudos.html manifest.webmanifest sw.js _site/
+          cp index.html matrizes.html estudos.html unidade4.html manifest.webmanifest sw.js _site/
           mkdir -p _site/src
-          cp src/matrix-engine.js src/studio.js src/studio.css src/study.js src/academy.js src/pwa.js src/vault.js _site/src/
+          cp src/*.js src/*.css _site/src/
       - name: Validar regressões do laboratório
         run: |
           node tests/smoke.mjs
@@ -32,6 +32,7 @@ jobs:
           node tests/study.mjs
           node tests/academy.mjs
           node tests/vault.mjs
+          node tests/unit4.mjs
       - name: Instalar dependências do editor
         run: npm install --no-audit --no-fund
       - name: Validar conversão e ferramentas Studio
@@ -42,6 +43,16 @@ jobs:
           cp node_modules/katex/dist/katex.min.css _site/
           cp -r node_modules/katex/dist/fonts _site/fonts
           test -s _site/enhancements.js
+      - name: Empacotar compilador C experimental
+        run: |
+          mkdir -p _site/compiler/browsercc
+          cp node_modules/browsercc/dist/*.js node_modules/browsercc/dist/*.wasm node_modules/browsercc/dist/sysroot.tar _site/compiler/browsercc/
+          cp node_modules/browsercc/package.json _site/compiler/browsercc/package.json
+          npx esbuild node_modules/@bjorn3/browser_wasi_shim/dist/index.js --bundle --format=esm --minify --outfile=_site/compiler/wasi.js
+          test -s _site/compiler/browsercc/index.js
+          test -s _site/compiler/browsercc/clang.wasm
+          test -s _site/compiler/browsercc/lld.wasm
+          test -s _site/compiler/browsercc/sysroot.tar
       - name: Gerar ícones e inventário offline
         run: python3 scripts/build-pwa.py
       - uses: actions/upload-pages-artifact@v3
