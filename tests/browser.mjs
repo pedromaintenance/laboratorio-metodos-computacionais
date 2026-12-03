@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
+const base="http://127.0.0.1:8765/";
+const server=spawn("python3",["-m","http.server","8765","--bind","127.0.0.1","--directory","_site"],{stdio:"ignore"});
+let browser;
+try{
+ for(let i=0;i<40;i++){try{if((await fetch(base+"release.json")).ok)break;}catch{}await delay(250);}
+ const release=JSON.parse(readFileSync("_site/release.json","utf8"));
+ browser=await chromium.launch({headless:true});
+ for(const width of [1280,390]){
+  const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:"block"});
+  // Verify local fallbacks rather than depending on any public CDN.
+  await ctx.route("**/*",route=>route.request().url().startsWith(base)||route.request().url().startsWith("blob:")?route.continue():route.abort());
+  const page=await ctx.newPage(),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const nav=async path=>{await page.goto(base+path);await page.locator("header").waitFor();assert.equal(await page.locator('meta[name="pm-release"]').getAttribute("content"),release.commit);assert.ok((await page.locator(".brand").innerText()).includes(release.version));};
+  await nav("index.html");await page.locator("#generate").click();await page.waitForFunction(()=>document.getElementById("status").className==="ok");assert.ok(Math.abs(Number(await page.locator("#root").innerText())-1.52138)<.01);
+  await nav("matrizes.html");await page.locator("#solve").click();assert.equal(await page.locator("#kind").innerText(),"SPD");assert.ok(Number(await page.locator("#resid").innerText())<1e-6);
+  await nav("unidade4.html");await page.locator("#method").selectOption("s13");await page.locator("#solve").click();assert.ok((await page.locator("#summary").innerText()).includes("0.333333"));await page.locator('[data-page="setup"]').click();await page.locator("#quadMode").selectOption("table");await page.locator("#solve").click();assert.ok((await page.locator("#summary").innerText()).includes("72"));
+  await nav("fundamentos.html");await page.locator('[data-page="numbers"]').click();assert.ok((await page.locator("#baseOutput").innerText()).includes("3.25"));
+  await nav("estudos.html");await page.locator("#topic").selectOption("unit4");await page.locator("#count").selectOption("4");await page.locator("#start").click();await page.locator("#prompt").waitFor({state:"visible"});assert.ok((await page.locator("#prompt").innerText()).length>10);
+  assert.deepEqual(errors,[],"Uncaught browser errors at viewport "+width);
+  await ctx.close();console.log("OK: cinco páginas e cálculos básicos em "+width+"px (sem CDN).");
+ }
+ // Actual install, precache and offline navigation in a fresh browser context.
+ const ctx=await browser.newContext({viewport:{width:390,height:850}}),page=await ctx.newPage();
+ await ctx.route("**/*",route=>route.request().url().startsWith(base)||route.request().url().startsWith("blob:")?route.continue():route.abort());
+ await page.goto(base+"index.html");
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
+ await ctx.setOffline(true);
+ await page.goto(base+"unidade4.html");await page.locator("#method").selectOption("s13");await page.locator("#solve").click();assert.ok((await page.locator("#summary").innerText()).includes("0.333333"));
+ await page.goto(base+"fundamentos.html");assert.ok((await page.locator("h1").innerText()).includes("Fundamentos"));
+ await ctx.close();console.log("OK: Service Worker ativo e navegação/cálculo offline.");
+}finally{if(browser)await browser.close();server.kill();}
