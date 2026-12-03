@@ -25,6 +25,10 @@
   ],
   "shortcuts": [
     {
+      "name": "Fundamentos",
+      "url": "./fundamentos.html"
+    },
+    {
       "name": "Raízes",
       "url": "./index.html"
     },
