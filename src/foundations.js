@@ -1,0 +1,25 @@
+/* Unidade 1: bases, erros, aritmética decimal exata e modelo F(beta,t,emin,emax). */
+(function(root){"use strict";
+const B=BigInt,abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a||1n;};
+function rat(n,d=1n){if(!d)throw Error("Divisão por zero.");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+function parse(raw,base=10){if(![2,8,10,16].includes(base))throw Error("Base inválida.");let s=String(raw).trim().toUpperCase().replace(",",".");if(s.length>120||!/^[-+]?(?:[0-9A-F]+(?:\.[0-9A-F]*)?|\.[0-9A-F]+)$/.test(s))throw Error("Informe um número posicional (sem notação científica).");const neg=s[0]==="-";s=s.replace(/^[-+]/,"");const [whole,frac=""]=s.split(".");let n=0n;const b=B(base);for(const c of whole+frac){const d=parseInt(c,16);if(d>=base)throw Error("Dígito "+c+" inválido na base "+base);n=n*b+B(d);}return rat(neg?-n:n,b**B(frac.length));}
+function format(r,base=10,limit=32){const b=B(base),neg=r.n<0n,n=abs(r.n);let rem=n%r.d;const integer=(n/r.d).toString(base).toUpperCase();let frac="",repeat=-1;const seen=new Map();while(rem&&frac.length<limit){if(seen.has(rem)){repeat=seen.get(rem);break;}seen.set(rem,frac.length);rem*=b;frac+=(rem/r.d).toString(base).toUpperCase();rem%=r.d;}if(repeat>=0)frac=frac.slice(0,repeat)+"("+frac.slice(repeat)+")";else if(rem)frac+="…";return (neg?"-":"")+integer+(frac?"."+frac:"");}
+const decimal=r=>format(r,10,40);
+function op(a,b,operator){switch(operator){case "+":return rat(a.n*b.d+b.n*a.d,a.d*b.d);case "-":return rat(a.n*b.d-b.n*a.d,a.d*b.d);case "*":return rat(a.n*b.n,a.d*b.d);case "/":return rat(a.n*b.d,a.d*b.n);default:throw Error("Operação inválida.");}}
+function roundInt(n,d,mode){const q=n/d,r=n%d;if(mode==="truncate")return q;if(mode!=="even")throw Error("Modo inválido.");return 2n*r>d||2n*r===d&&q%2n!==0n?q+1n:q;}
+function pow(base,e){return e>=0?rat(B(base)**B(e)):rat(1n,B(base)**B(-e));}
+function cmp(a,b){const x=a.n*b.d-b.n*a.d;return x===0n?0:x>0n?1:-1;}
+function machine(r,base,t,emin,emax,mode="even"){if(![2,8,10,16].includes(base)||!Number.isInteger(t)||t<1||t>24||!Number.isInteger(emin)||!Number.isInteger(emax)||emin>emax||emin<-100||emax>100)throw Error("Use precisão 1–24 e expoentes entre −100 e 100.");
+ const min=pow(base,emin-1),max=op(rat(B(base)**B(t)-1n,B(base)**B(t)),pow(base,emax),"*");
+ if(!r.n)return {status:"zero",value:rat(0n),min,max,mantissa:"0",e:0};
+ const x=rat(abs(r.n),r.d);if(cmp(x,min)<0)return {status:"underflow",value:null,min,max};if(cmp(x,max)>0)return {status:"overflow",value:null,min,max};
+ let e=0,v=x;while(cmp(v,rat(1n))>=0){v=op(v,rat(B(base)),"/");e++;}while(cmp(v,rat(1n,B(base)))<0){v=op(v,rat(B(base)),"*");e--;}
+ const scale=B(base)**B(t);let q=roundInt(v.n*scale,v.d,mode);if(q===scale){q/=B(base);e++;}if(e>emax)return {status:"overflow",value:null,min,max};
+ const value=op(rat(r.n<0n?-q:q,scale),pow(base,e),"*");return {status:"normal",value,min,max,mantissa:(r.n<0n?"-":"")+"0."+q.toString(base).toUpperCase().padStart(t,"0"),e};}
+function errors(ref,approx){const dif=op(ref,approx,"-"),absolute=rat(abs(dif.n),dif.d),relative=ref.n?op(absolute,rat(abs(ref.n),ref.d),"/"):null;return {signed:dif,absolute,relative,percent:relative?op(relative,rat(100n),"*"):null};}
+function sig(raw){const s=String(raw).trim().replace(",",".").replace(/^[-+]/,"");parse(s);const digits=s.replace(".","").replace(/^0+/,"");if(!digits)return 0;return (s.includes(".")?digits:digits.replace(/0+$/,"")).length;}
+function fixed(r,places,mode="even"){if(!Number.isInteger(places)||places<-100||places>100)throw Error("Casas decimais inválidas.");const scale=pow(10,places),v=op(rat(abs(r.n),r.d),scale,"*");let q=roundInt(v.n,v.d,mode);let out=q.toString();if(places>0){out=out.padStart(places+1,"0");out=out.slice(0,-places)+"."+out.slice(-places);}else if(places<0)out+="0".repeat(-places);return (r.n<0n&&q?"-":"")+out;}
+function significant(a,b,operator){const x=parse(a),y=parse(b),n=Math.min(sig(a),sig(b)),places=s=>String(s).replace(",",".").split(".")[1]?.length||0;if(operator==="+"||operator==="-"){const p=Math.min(places(a),places(b));return {rule:p+" casas decimais",value:fixed(op(parse(fixed(x,p)),parse(fixed(y,p)),operator),p)};}const v=op(x,y,operator);if(!n||!v.n)return {rule:"Zero ou precisão ambígua: declare a precisão",value:decimal(v)};let e=0,z=rat(abs(v.n),v.d);while(cmp(z,rat(10n))>=0){z=op(z,rat(10n),"/");e++;}while(cmp(z,rat(1n))<0){z=op(z,rat(10n),"*");e--;}return {rule:n+" algarismos significativos",value:fixed(v,n-1-e)};}
+function taylor(x,n){if(!Number.isFinite(x)||Math.abs(x)>20||!Number.isInteger(n)||n<1||n>50)throw Error("Use |x|≤20 e 1–50 termos.");let term=1,sum=0;const rows=[];for(let k=0;k<n;k++){if(k)term*=x/k;sum+=term;rows.push([k,term,sum,Math.abs(Math.exp(x)-sum)]);}return rows;}
+root.PMFoundations={parse,format,decimal,rat,op,machine,errors,sig,fixed,significant,taylor};
+})(globalThis);
