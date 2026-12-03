@@ -140,3 +140,15 @@ Validação realizada nesta revisão: sintaxe HTML/JS e IDs, 12 casos de raízes
 - Registro manual do resumo dos experimentos na tela de resultados. O histórico não restaura o experimento completo.
 - Testes realizados: 32 respostas, filtros, correção, armazenamento simulado, métricas, escape HTML e sintaxe/IDs das três páginas; 12 regressões de raízes, 2 casos de falha e 4 casos matriciais. `tests/academy.mjs` integra o CI. Auditoria visual, teste de impressão em navegador e deploy ainda não confirmados.
 - Próximas etapas: PWA offline, histórico com recuperação completa, compilador C real e depurador.
+
+
+## Versão 2.0 — aplicativo offline e biblioteca de experimentos
+
+- Manifesto PWA relativo ao subdiretório do GitHub Pages, modo standalone, ícones PNG 192/512 gerados no build e atalhos para as três bancadas.
+- Service Worker com inventário de todos os arquivos locais do build (incluindo CodeMirror, KaTeX e fontes). Instalação atômica: se um arquivo faltar, o cache novo é descartado. Revisão por SHA do commit; recursos de outras origens não são interceptados. Atualizações aguardam até o usuário aplicar ou fechar as abas antigas.
+- Em Aplicativo e acesso offline, verifique o cache após a primeira visita online. O botão de instalação depende do navegador. No iOS, use Adicionar à Tela de Início.
+- Núcleo offline: algoritmos, três bancadas, gráficos locais, destaque local, glossário, exercícios, histórico e relatórios HTML. Bibliotecas carregadas de CDN (ECharts, MathLive, Math.js, JSXGraph, Plotly, Mermaid, Tabulator, SheetJS, Fuse etc.) não são garantidas offline.
+- Biblioteca IndexedDB de até 100 sessões nomeadas. Salva os campos atuais e o código de raízes ou matrizes. Reabertura na bancada correspondente sem executar o código automaticamente. A sessão não representa um snapshot dos resultados; execute novamente para recalculá-los.
+- Exportação e importação individual por JSON. Importação cria uma nova sessão após validação. Não há sincronização automática entre aparelhos. Os históricos anteriores da Academy e o salvamento de sessão antiga de raízes continuam independentes.
+- Testes: serialização de sessões dos dois tipos, validação de dimensão, campos, código e valores; manifesto, sintaxe e referências PWA; 12 casos de raízes, 2 falhas e 4 casos matriciais. Testes de IndexedDB real, instalação, modo avião, cache e atualização em navegador e execução do build ainda pendentes de confirmação.
+- Próximo passo: ambiente de compilação real de C, isolamento, terminal e depuração. Nenhum compilador real foi introduzido nesta versão.
