@@ -20,3 +20,14 @@ assert.equal(planes.length,3);
 for(let i=0;i<3;i++)for(let j=0;j<4;j++)assert.ok(Math.abs(A[i][0]*planes[i].x[j]+A[i][1]*planes[i].y[j]+A[i][2]*planes[i].z[j]-b[i])<1e-9);
 assert.equal(P.planeData([[0,0,0],[1,0,0],[0,1,0]],[0,1,2],3).length,2);
 console.log("OK: conversão de AST, rejeição de expressões indevidas, colagem e geometria de planos.");
+
+import * as math from "mathjs";
+const cubic=P.parsed(math,"pow(x,3)-x-2");
+assert.ok(Math.abs(P.safeValue(cubic,2)-4)<1e-10);
+const d=P.derivative(math,cubic),d2=P.derivative(math,d);
+assert.ok(Math.abs(P.safeValue(d,2)-11)<1e-10);
+assert.ok(Math.abs(P.safeValue(d2,2)-12)<1e-10);
+assert.equal(P.safeValue(P.parsed(math,"1/2"),0),0.5);
+assert.throws(()=>P.parsed(math,"x=2"));
+assert.throws(()=>P.parsed(math,"import(x)"));
+console.log("OK: integração real Math.js, derivadas e restrição de expressões.");
