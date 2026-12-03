@@ -152,3 +152,19 @@ Validação realizada nesta revisão: sintaxe HTML/JS e IDs, 12 casos de raízes
 - Exportação e importação individual por JSON. Importação cria uma nova sessão após validação. Não há sincronização automática entre aparelhos. Os históricos anteriores da Academy e o salvamento de sessão antiga de raízes continuam independentes.
 - Testes: serialização de sessões dos dois tipos, validação de dimensão, campos, código e valores; manifesto, sintaxe e referências PWA; 12 casos de raízes, 2 falhas e 4 casos matriciais. Testes de IndexedDB real, instalação, modo avião, cache e atualização em navegador e execução do build ainda pendentes de confirmação.
 - Próximo passo: ambiente de compilação real de C, isolamento, terminal e depuração. Nenhum compilador real foi introduzido nesta versão.
+
+
+## Versão 2.1 — Unidade 4 e C Runtime experimental
+
+Bancada [Unidade 4](https://pedromaintenance.github.io/laboratorio-metodos-computacionais/unidade4.html), com os oito métodos adicionais da Unidade 4 do eBook (pp. 145–178). Gauss-Jacobi e Gauss-Seidel já estavam na bancada matricial. Total: 16 métodos e 17 modalidades, contando as duas de MMQ.
+
+- MMQ discreto: ajuste linear por dados centrados, com tabela de produtos, quadrados e resíduos.
+- MMQ contínuo: projeção em polinômios de grau 0–4, momentos analíticos, termos independentes por Simpson composto e solução do sistema normal com pivotamento.
+- Newton-Gregory: diferenças progressivas, nós igualmente espaçados e ordenados. Lagrange: nós distintos, espaçamento livre.
+- Euler explícito e Runge-Kutta clássico de quarta ordem: PVI escalar, integração para frente ou para trás, tabela das inclinações.
+- Trapézio composto e Simpson 1/3 e 3/8 compostos: integração de expressão f(x), pesos, soma ponderada e verificação do número de subintervalos.
+- Editor de expressões local restrito a operações e funções matemáticas suportadas; sem eval de código do usuário. Gráficos ECharts e SVG local, teste de mesa, C99 comentado, modos Estudo/Edição, glossário clicável, CSV, Excel e relatório HTML. Integração e EDO usam funções, não tabelas ou sistemas acoplados. O banco Academy e a biblioteca IndexedDB ainda não incluem a Unidade 4.
+- Compilador experimental: browsercc 0.1.1 (Clang/LLVM) e browser_wasi_shim 0.4.2. Os binários são publicados no mesmo site, carregados em Web Worker somente por solicitação, sem envio de código a um compilador remoto. Stdin pré-configurado, diagnósticos e saída em terminal. Limites de tempo, saída e memória linear do programa; nenhuma promessa de isolamento completo contra vulnerabilidades do compilador. Não altera a simulação numérica. Binários do compilador não integram o precache.
+- Testes executados nesta revisão: nove casos numéricos, quatro condições inválidas e integração reversa RK4; sintaxe e IDs da nova página. CI inclui compilação GCC dos nove modelos. Build e execução real Clang/WASI, renderização no navegador e deploy ainda não confirmados.
+
+Referência: eBook Métodos Computacionais, Unidade 4, pp. 134–178. Não substitui a leitura da disciplina.
