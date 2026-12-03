@@ -41,7 +41,7 @@ for name in pages:
     path.write_text(html,encoding="utf-8")
 (site/"release.json").write_text(json.dumps({"version":version,"commit":rev,"pages":pages}),encoding="utf-8")
 assets=sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file() and p.name not in ("sw.js","precache.json","release.json") and "compiler" not in p.relative_to(site).parts)
-required={"index.html","matrizes.html","estudos.html","unidade4.html","fundamentos.html","src/foundations.js","src/unit4.js","src/c-runtime.js","src/c-runtime-worker.js","enhancements.js","katex.min.css","manifest.webmanifest","src/academy.js","src/pwa.js","src/vault.js","icons/icon-192.png","icons/icon-512.png"}
+required={"index.html","matrizes.html","estudos.html","unidade4.html","fundamentos.html","src/foundations.js","src/precision.js","src/unit4.js","src/c-runtime.js","src/c-runtime-worker.js","enhancements.js","katex.min.css","manifest.webmanifest","src/academy.js","src/pwa.js","src/vault.js","icons/icon-192.png","icons/icon-512.png"}
 assert required.issubset(assets), required-set(assets)
 assert any(p.startswith("fonts/") for p in assets)
 (site/"precache.json").write_text(json.dumps(assets),encoding="utf-8")
