@@ -17,3 +17,11 @@ for(const e of E.matrix){const r=M.solve(e[4],e[5],["gauss","lu","jacobi","seide
 const js=readFileSync(new URL("../index.html",import.meta.url),"utf8").split("<script>")[1].split("</script>")[0];let out;const self={postMessage:r=>out=r};const make=new Function("self",js.slice(js.indexOf("const iterations="),js.indexOf("const workerURL="))+";engine();return makeCode;")(self);
 for(const e of E.roots){const p={f:e[4],phi:e[5],df:e[6],a:e[7],b:e[8],x0:e[9],eps:e[10],max:500};self.onmessage({data:{source:make(e[3],p),range:[p.a,p.b]}});assert.ok(out.success,e[0]);}
 console.log("OK: 30 configurações do eBook, resultados de referência e resíduos dos sistemas diretos.");
+
+for(const m of ["ng","lag"]){
+ const p={points:[[-1,1],[0,1],[1,0]],target:.5};
+ const d=U.interpolationDetails(m,p);
+ assert.deepEqual(d.coefficients,[1,-.5,-.5]);
+ close(d.targetValue,.625);
+ close(d.maxNodeError,0);
+}
