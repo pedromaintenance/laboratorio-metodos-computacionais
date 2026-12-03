@@ -22,7 +22,7 @@
 ./sistema</pre><p class="muted">O código gerado tem foco em sistemas com solução única. A classificação de postos é feita pelo motor visual.</p></div></details></section>
 <section id="gloss" data-view hidden><h2>04 · Glossário matricial e C</h2><label>Pesquisar<input id="search" type="search" placeholder="Ex.: pivô, array, for, fabs"></label><label class="check" style="margin:10px 0"><input id="used" type="checkbox"> Apenas termos presentes no código</label><div id="glossList" class="gloss"></div></section>
 <footer>Referências didáticas: eBook Métodos Computacionais, Unidade 3, pp. 120–143; Slide 3. Exemplos originais para experimentação. PMDS v1.0.0 · <a href="https://github.com/pedromaintenance/laboratorio-metodos-computacionais">Repositório</a>.</footer></main><dialog id="termDialog"><div class="split"><h2 id="termTitle"></h2><button id="closeTerm">✕</button></div><p id="termDescription"></p></dialog>
-<script src="./src/matrix-engine.js"></script><script src="./src/studio.js"></script><script src="./src/study.js"></script><script src="./src/academy.js"></script><script src="./src/research.js"></script><script src="./src/research-ui.js"></script><script src="./src/ebook-examples.js"></script><script src="./src/vault.js"></script><script src="./src/c-runtime.js"></script><script>
+<script src="./src/matrix-engine.js"></script><script src="./src/studio.js"></script><script src="./src/study.js"></script><script src="./src/academy.js"></script><script src="./src/spectral.js"></script><script src="./src/spectral-ui.js"></script><script src="./src/research.js"></script><script src="./src/research-ui.js"></script><script src="./src/ebook-examples.js"></script><script src="./src/vault.js"></script><script src="./src/c-runtime.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id),E=window.PMMatrix;
 const methods=[
@@ -150,4 +150,6 @@ function initStudioMatrix(){
 }
 
 setPreset(0);choose(0);generate(false);initStudioMatrix();initStudyMatrix();initAcademyActions();initVault();if(window.PMResearchUI)PMResearchUI.mountMatrix($("setup"),read);if(window.PMEbook)PMEbook.mount($("setup"),"matrix",r=>{choose(r[3]);renderInputs(r[4],r[5],r[6]);$("stop").value=r[7];$("max").value=String(r[8]);$("eps").value="0.001";$("digits").value="3";invalidate();generate(false);});if(window.PMCRuntime)PMCRuntime.mount($("code"),()=> $("editCode").value);const lib=el("script");lib.src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js";lib.onload=drawCharts;document.head.append(lib);
+
+PMSpectralUI.mountEigen($("setup"),read);
 </script><script src="./src/pwa.js"></script></body></html>
