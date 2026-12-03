@@ -90,3 +90,10 @@ Implementação e textos originais; não inclui arquivos didáticos protegidos. 
 - Referência: Unidade 3 do eBook Métodos Computacionais, páginas 120–143. O texto chama o caso sem solução de “sistema indeterminado”; a interface adota a nomenclatura habitual “sistema impossível” (SI), explicitando a diferença.
 - Testes executados no motor: 12 combinações método/sistema, verificação PA=LU, quatro casos de classificação, divergência, diagonal nula e reutilização de componentes em Seidel. O arquivo tests/matrices.mjs acrescenta compilação e execução dos 12 programas C via GCC no CI; execução desse CI ainda não confirmada.
 - Limites: não há compilador C no navegador para este módulo, depuração por instrução nem geometria de hiperplanos em 3D. Para n>2, mostramos componentes do vetor. Auditoria visual em navegador real pendente.
+
+## Versão 1.4.1 — código didático comentado
+
+- Os oito geradores de código C agora incluem comentários por etapa: objetivo, entrada, tipos, variáveis, laços, equações, operações, verificações de estabilidade, critérios de parada e interpretação da saída.
+- Nos métodos matriciais, as constantes são emitidas com a representação decimal mais curta que preserva o valor de precisão dupla; inteiros em arrays double usam sufixo decimal .0. Isso evita sequências desnecessárias como 1.0000000000000000e+1.
+- Comentários integram o código copiado e exportado. Para atualizar um código já editado manualmente, regenere o modelo (substitui as edições).
+- Validação: execução dos quatro métodos de raízes antes e depois da anotação com saídas idênticas; geração dos quatro modelos matriciais e solução do caso 3×3. A compilação C nativa permanece coberta pelo workflow de testes, ainda sem confirmação de execução desta revisão.
