@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -57,6 +57,10 @@ jobs:
           test -s _site/compiler/browsercc/sysroot.tar
       - name: Gerar ícones e inventário offline
         run: python3 scripts/build-pwa.py
+      - name: Validar navegador desktop, mobile e offline
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/browser.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -70,3 +74,34 @@ jobs:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verificar revisão em produção
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          base = os.environ["PAGE_URL"].rstrip("/") + "/"
+          sha = os.environ["EXPECTED_SHA"]
+          def read(path):
+              req = urllib.request.Request(base + path + "?rev=" + sha,
+                  headers={"Cache-Control":"no-cache","User-Agent":"PM-Lab-Release-Verification"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.read().decode("utf-8")
+          for attempt in range(12):
+              try:
+                  release = json.loads(read("release.json"))
+                  assert release["commit"] == sha, "Revisão pública ainda diferente"
+                  for page in ["index.html","matrizes.html","unidade4.html","fundamentos.html","estudos.html"]:
+                      html = read(page)
+                      assert f'<meta name="pm-release" content="{sha}">' in html, page
+                      assert "LAB / " + release["version"] in html, page
+                  print("OK: produção", release["version"], sha, "5 páginas verificadas")
+                  break
+              except Exception as e:
+                  print("Tentativa", attempt+1, str(e), flush=True)
+                  if attempt == 11:
+                      raise
+                  time.sleep(5)
+          PY
